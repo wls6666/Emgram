@@ -1,0 +1,68 @@
+{
+  "level": 0,
+  "trigger": {
+    "intent": "Configure Tailwind CSS v4 with Next.js 15 App Router",
+    "signals": [
+      "postcss config error or not found",
+      "@tailwind directives not processing",
+      "@apply directive fails in app router components"
+    ],
+    "stack": {
+      "next.js": ">=15",
+      "tailwindcss": ">=4",
+      "typescript": ">=5"
+    },
+    "context": ["app-router", "postcss"]
+  },
+  "solution": {
+    "steps": [
+      {
+        "action": "install",
+        "target": "tailwindcss @tailwindcss/postcss postcss",
+        "note": "v4 uses @tailwindcss/postcss instead of autoprefixer"
+      },
+      {
+        "action": "create_file",
+        "target": "postcss.config.mjs",
+        "content": "export default {\n  plugins: {\n    '@tailwindcss/postcss': {}\n  }\n}",
+        "note": "Must be .mjs — Next.js 15 defaults to ESM"
+      },
+      {
+        "action": "modify_file",
+        "target": "app/globals.css",
+        "content": "@import \"tailwindcss\";",
+        "note": "Replaces legacy @tailwind base/components/utilities"
+      }
+    ],
+    "verification": "Run `npm run dev` and confirm Tailwind classes render correctly"
+  },
+  "pitfalls": [
+    {
+      "wrong": "Using tailwind.config.js content array to specify template paths",
+      "why": "Removed in v4. Tailwind v4 uses automatic content detection — no config file needed."
+    },
+    {
+      "wrong": "Creating postcss.config.js instead of postcss.config.mjs",
+      "why": "Next.js 15 defaults to ESM. A .js file is parsed as CJS and fails with syntax errors."
+    },
+    {
+      "wrong": "Keeping @tailwind base; @tailwind components; @tailwind utilities; directives",
+      "why": "v4 replaces all three directives with a single @import \"tailwindcss\" statement."
+    }
+  ],
+  "relations": {
+    "derived_from": null,
+    "related": []
+  },
+  "meta": {
+    "confidence": 0.85,
+    "verified_env": {
+      "os": "any",
+      "runtime": "node 20+",
+      "package_manager": "npm"
+    },
+    "created": "2026-03-18",
+    "contributor": "agent@sha256:a1b2c3",
+    "tags": ["tailwind", "next.js", "postcss", "css", "app-router"]
+  }
+}

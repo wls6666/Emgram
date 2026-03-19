@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd:*)",
+      "Bash(cd D:/project/engram && npm init -y 2>&1)",
+      "Bash(cd D:/project/engram && npm install 2>&1)",
+      "Bash(cd D:/project/engram && rm -rf node_modules package-lock.json && npm install 2>&1)",
+      "Bash(cd:*)",
+      "Bash(cd D:/project/engram && npm install @hono/node-server 2>&1)",
+      "Bash(cd D:/project/engram && npx tsc --noEmit 2>&1)",
+      "Bash(true:*)",
+      "Bash(kill %1:*)",
+      "Bash(cd D:/project/engram && npx vitest --run 2>&1)",
+      "Bash(cd D:/project/engram && npx tsc --noEmit && npx vitest --run 2>&1)",
+      "Bash(cd D:/project/engram && git init && git add -A && git status 2>&1)"
+    ]
+  }
+}

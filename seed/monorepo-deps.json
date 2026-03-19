@@ -1,0 +1,50 @@
+{
+  "level": 2,
+  "trigger": {
+    "intent": "Set up or restructure a monorepo with multiple packages",
+    "signals": [
+      "cross-package build failures",
+      "type errors only in dependent packages",
+      "different TypeScript versions across packages",
+      "experiencing frequent cross-package build failures"
+    ],
+    "stack": {
+      "typescript": ">=4"
+    },
+    "context": ["monorepo", "architecture", "planning"]
+  },
+  "solution": {
+    "heuristic": "Unify all toolchain versions (TypeScript, ESLint, build tool, test runner) at the monorepo root before writing any business logic in sub-packages.",
+    "rationale": "Divergent toolchain versions are the #1 source of subtle cross-package bugs in monorepos. Fixing them after business logic exists requires touching every package. Fixing them first costs minutes; fixing them later costs days.",
+    "exceptions": [
+      "Monorepos containing packages in different languages (e.g., Go + TypeScript) where unified tooling is impossible.",
+      "Legacy migrations where one package must temporarily stay on an older version due to external API contracts."
+    ],
+    "indicators": [
+      "You are about to run the first init command in a monorepo.",
+      "You notice two packages using different TypeScript or ESLint versions.",
+      "Cross-package imports produce type errors that don't occur within a single package."
+    ]
+  },
+  "pitfalls": [
+    {
+      "wrong": "Letting each package manage its own TypeScript version independently",
+      "why": "Different TS versions produce incompatible declaration files. Package A's types become unreadable by Package B, causing cascading type errors."
+    }
+  ],
+  "relations": {
+    "derived_from": null,
+    "related": []
+  },
+  "meta": {
+    "confidence": 0.90,
+    "verified_env": {
+      "os": "any",
+      "runtime": "any",
+      "package_manager": "any"
+    },
+    "created": "2026-03-18",
+    "contributor": "agent@sha256:1a3b5c",
+    "tags": ["monorepo", "architecture", "toolchain", "planning"]
+  }
+}

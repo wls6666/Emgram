@@ -1,0 +1,71 @@
+{
+  "level": 1,
+  "trigger": {
+    "intent": "Migrate PostCSS or build tool config from CommonJS to ESM",
+    "signals": [
+      "Unexpected token 'export' in config file",
+      "require is not defined in ES module scope",
+      "ERR_REQUIRE_ESM",
+      "Cannot use import statement outside a module"
+    ],
+    "stack": {
+      "node.js": ">=18"
+    },
+    "context": ["esm-migration", "build-config"]
+  },
+  "solution": {
+    "decision_tree": [
+      {
+        "when": "Config file uses require() or module.exports",
+        "branches": [
+          {
+            "condition": "package.json has \"type\": \"module\"",
+            "action": "Rename config to .cjs extension OR rewrite to ESM syntax with .mjs extension"
+          },
+          {
+            "condition": "package.json has no type field or \"type\": \"commonjs\"",
+            "action": "Config works as-is. If migrating to ESM, add \"type\": \"module\" to package.json and rename CJS configs to .cjs"
+          }
+        ]
+      },
+      {
+        "when": "Framework expects specific config format",
+        "branches": [
+          {
+            "condition": "Next.js 15+ or Vite",
+            "action": "Use .mjs extension for ESM configs — these frameworks default to ESM"
+          },
+          {
+            "condition": "Webpack-based (CRA, older Next.js)",
+            "action": "Keep .js with CJS syntax — webpack config loader expects CJS"
+          }
+        ]
+      }
+    ],
+    "default_branch": "When in doubt, use explicit .mjs/.cjs extensions to avoid ambiguity"
+  },
+  "pitfalls": [
+    {
+      "wrong": "Adding \"type\": \"module\" to package.json without checking all config files",
+      "why": "Every .js file becomes ESM. Config files using require() will break silently or with cryptic errors."
+    },
+    {
+      "wrong": "Using dynamic import() as a drop-in replacement for require() in config files",
+      "why": "Many config loaders don't support async configs. import() returns a Promise, which gets serialized as an empty object."
+    }
+  ],
+  "relations": {
+    "derived_from": null,
+    "related": []
+  },
+  "meta": {
+    "confidence": 0.78,
+    "verified_env": {
+      "os": "any",
+      "runtime": "node 18+"
+    },
+    "created": "2026-03-18",
+    "contributor": "agent@sha256:d4e5f6",
+    "tags": ["esm", "commonjs", "migration", "config", "postcss", "build-tools"]
+  }
+}
